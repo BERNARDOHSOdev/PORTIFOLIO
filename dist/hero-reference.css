@@ -122,3 +122,22 @@ body{background:#fff}
 .brand-logo{height:20px!important;width:auto;display:block}
 @media(max-width:800px){.header{height:58px}.header nav{position:static;transform:none;margin-left:auto;gap:12px}.header nav a{font-size:11px}.header-cta{display:none}.brand-logo{height:15px!important}.header .nav-wrap{padding:0 14px 0 16px}}
 @media(max-width:480px){.header nav{gap:8px}}
+/* Header adaptativo: troca de pele conforme a secao sob ele (faixas escuras: #sobre, #portfolio, #contato, rodape). */
+.header{transition:background-color 260ms ease,color 260ms ease,border-color 260ms ease}
+.header .brand-logo{transition:filter 260ms ease}
+.header.header-dark{background:#0a0a0a!important;color:#f5f5f5;border-bottom-color:#ffffff14!important}
+.header.header-dark .brand-logo{filter:invert(1)}
+.header.header-dark nav a{color:#a3a3a3!important}
+.header.header-dark nav a.active{color:#f5f5f5!important}
+.header.header-dark nav a.active::after{background:#f5f5f5}
+.header.header-dark .language-switch{filter:none;background:#1c1c1c;border-color:#ffffff2b}
+.header.header-dark .language-switch::before{background:#eee}
+.header.header-dark .language-switch button{color:#999}
+.header.header-dark .language-switch button[aria-pressed=true]{color:#111}
+.header.header-dark .header-cta{background:#f5f5f5;color:#111}
+.header.header-dark .header-cta:hover{background:#dcdcdc}
+@media(max-width:480px){.header .language-switch{padding:2px}.header .language-switch button{min-width:27px;padding:5px 6px;font-size:9px}}
+
+/* Header escuro: sem o brilho animado nem o filete claro do monochrome.css (eram visiveis sobre o fundo escuro). */
+.header.header-dark::before{content:none}
+.header.header-dark{box-shadow:none}

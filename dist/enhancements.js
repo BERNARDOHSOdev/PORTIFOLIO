@@ -106,3 +106,18 @@ function typeStep(){
 restartTyping();
 document.querySelector('.motion-toggle')?.addEventListener('click',()=>{if(typing)restartTyping()});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',restartTyping);
+
+const siteHeader=document.querySelector('.header');
+const darkZones=['#sobre','#portfolio','#contato'].map(function(s){return document.querySelector(s)}).filter(Boolean);
+if(siteHeader&&darkZones.length){
+  let zoneTick=false;
+  const updateHeaderZone=function(){
+    zoneTick=false;
+    const edge=siteHeader.offsetHeight;
+    const dark=darkZones.some(function(z){const r=z.getBoundingClientRect();return r.top<=edge&&r.bottom>edge});
+    siteHeader.classList.toggle('header-dark',dark);
+  };
+  addEventListener('scroll',function(){if(!zoneTick){zoneTick=true;requestAnimationFrame(updateHeaderZone)}},{passive:true});
+  addEventListener('resize',updateHeaderZone);
+  updateHeaderZone();
+}
