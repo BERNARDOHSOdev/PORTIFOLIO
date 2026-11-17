@@ -23,9 +23,26 @@
     });
   });
   panels.forEach((p,i)=>p.setAttribute('aria-hidden',String(i!==0)));
+  // --- Cards mobile (estilo fragment: itens numerados com tudo visivel) ---
+  const buildCards=()=>{
+    if(split.querySelector('.service-cards'))return;
+    const wrap=document.createElement('div');wrap.className='service-cards';
+    tabs.forEach((t,i)=>{
+      const card=document.createElement('div');card.className='service-card';
+      const num=document.createElement('span');num.className='service-card-num';num.textContent='0'+(i+1);
+      const title=document.createElement('h3');title.className='service-card-title';title.textContent=t.textContent.trim();
+      const body=panels[i].cloneNode(true);
+      body.removeAttribute('id');body.removeAttribute('aria-hidden');body.removeAttribute('role');body.removeAttribute('tabindex');
+      card.append(num,title,body);
+      wrap.append(card);
+    });
+    split.appendChild(wrap);
+    split.classList.add('has-cards');
+  };
+  buildCards();
   // --- Modo pin (desktop): a secao gruda no topo e o progresso do scroll troca as abas. ---
   const ZONES=tabs.length;let topOffset=120;
-  const canPin=()=>matchMedia('(min-width:801px)').matches;
+  const canPin=()=>matchMedia('(min-width:801px) and (min-height:620px)').matches;
   const isPaused=()=>document.documentElement.classList.contains('paused');
   let pin=null,zone=0,driveFrame=0,ro=null;
   const eligible=()=>canPin()&&!reduce.matches&&!isPaused();
