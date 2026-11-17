@@ -24,7 +24,7 @@
   });
   panels.forEach((p,i)=>p.setAttribute('aria-hidden',String(i!==0)));
   // --- Modo pin (desktop): a secao gruda no topo e o progresso do scroll troca as abas. ---
-  const TOP=120,ZONES=tabs.length;
+  const ZONES=tabs.length;let topOffset=120;
   const canPin=()=>matchMedia('(min-width:801px)').matches;
   const isPaused=()=>document.documentElement.classList.contains('paused');
   let pin=null,zone=0,driveFrame=0,ro=null;
@@ -32,6 +32,8 @@
   function sizePin(){
     if(!pin)return;
     zone=Math.max(240,Math.round(innerHeight*.55));
+    topOffset=Math.max(120,Math.round((innerHeight-split.offsetHeight)/2));
+    split.style.top=topOffset+'px';
     pin.style.height=(split.offsetHeight+zone*ZONES)+'px';
     requestDrive();
   }
@@ -39,7 +41,7 @@
   function drive(){
     if(!pin)return;
     const travel=zone*ZONES;
-    const p=Math.min(1,Math.max(0,(TOP-pin.getBoundingClientRect().top)/travel));
+    const p=Math.min(1,Math.max(0,(topOffset-pin.getBoundingClientRect().top)/travel));
     let index=Math.min(tabs.length-1,Math.floor(p*ZONES));
     if(manual){
       if(p>=1||Math.abs(scrollY-manual.y)>48)manual=null;
@@ -79,6 +81,7 @@
       for(const entry of entries)if(entry.isIntersecting){split.classList.add('is-in');io.disconnect()}
     },{rootMargin:'0px 0px -8% 0px'});
     io.observe(split);
+    setTimeout(()=>split.classList.add('is-in'),2000);
   }
   new MutationObserver(()=>{
     if(isPaused()){split.classList.remove('ss-armed','is-in');teardownPin()}

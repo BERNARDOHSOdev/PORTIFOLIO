@@ -1,7 +1,7 @@
 /* "O que eu faco" no estilo fragment.im: titulos a esquerda com diamante, descricao + tags a direita. */
 .service-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:min(11vw,180px);margin-top:58px}
 .service-tabs{display:flex;flex-direction:column;align-self:start}
-.service-tab{display:flex;align-items:center;gap:28px;width:100%;padding:30px 4px;border:0;border-top:1px solid #ffffff14;background:none;color:#5b6265;font:500 clamp(26px,2.9vw,48px)/1.08 Sora,Arial,sans-serif;letter-spacing:-.035em;text-align:left;cursor:pointer;transition:color 280ms var(--ease-out)}
+.service-tab{display:flex;align-items:center;gap:28px;width:100%;padding:30px 4px;border:0;border-top:1px solid #ffffff14;background:none;color:#5b6265;font:500 clamp(28px,3.3vw,64px)/1.08 Sora,Arial,sans-serif;letter-spacing:-.035em;text-align:left;cursor:pointer;transition:color 280ms var(--ease-out)}
 .service-tab:last-child{border-bottom:1px solid #ffffff14}
 .service-tab:focus-visible{outline:2px solid #f4f4f4;outline-offset:4px}
 .service-diamond{width:13px;height:13px;flex:none;border:1.5px solid currentColor;transform:rotate(45deg);opacity:.7;transition:background 280ms var(--ease-out),border-color 280ms var(--ease-out),opacity 280ms var(--ease-out)}
@@ -11,9 +11,9 @@
 .service-stage{display:grid;align-self:start}
 .service-panel{grid-area:1/1;opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden;transition:opacity 260ms var(--ease-out),transform 260ms var(--ease-out),visibility 0s 260ms}
 .service-panel.is-active{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity 300ms var(--ease-out) 80ms,transform 300ms var(--ease-out) 80ms,visibility 0s}
-.service-panel p{margin:8px 0 34px;color:#d4d8d9;font-size:clamp(17px,1.35vw,23px);line-height:1.62;max-width:62ch}
+.service-panel p{margin:8px 0 34px;color:#d4d8d9;font-size:clamp(17px,1.5vw,26px);line-height:1.62;max-width:62ch}
 .service-tags{display:flex;flex-wrap:wrap;gap:10px 12px;list-style:none;margin:0;padding:0}
-.service-tags li{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(200,207,209,.32);border-radius:24px;padding:10px 20px;background:#050505;color:#e8ebec;font-size:clamp(14px,1.1vw,16px);line-height:1.25}
+.service-tags li{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(200,207,209,.32);border-radius:24px;padding:10px 20px;background:#050505;color:#e8ebec;font-size:clamp(14px,1.15vw,18px);line-height:1.25}
 .service-tags li:before{content:'◦';font-size:1.1em;line-height:1;color:#b9bfc1}
 .service-split.ss-armed{opacity:0;transform:translateY(18px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
 .service-split.ss-armed.is-in{opacity:1;transform:none}
@@ -22,8 +22,10 @@
 @media(min-width:801px){.service-split.is-pinned{position:sticky;top:120px}}
 @media(max-width:800px){
  .service-split{display:flex;flex-direction:column;gap:0;margin-top:40px}
- .service-tab{padding:22px 2px;gap:16px}
+ .service-tab{padding:22px 2px;gap:16px;font-size:clamp(21px,6.2vw,26px)}
  .service-stage{margin-top:26px}
+ .service-panel{display:none}
+ .service-panel.is-active{display:block}
  .service-panel p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){.service-panel,.service-tab,.service-diamond,.service-split.ss-armed{transition:none}.service-split.ss-armed{opacity:1;transform:none}}
