@@ -17,6 +17,9 @@
 .service-tags li:before{content:'◦';font-size:1.1em;line-height:1;color:#b9bfc1}
 .service-split.ss-armed{opacity:0;transform:translateY(18px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
 .service-split.ss-armed.is-in{opacity:1;transform:none}
+/* Modo pin (desktop): o JS cria .service-pin com altura extra e prende a secao; o scroll troca as abas. */
+.service-pin{position:relative}
+@media(min-width:801px){.service-split.is-pinned{position:sticky;top:120px}}
 @media(max-width:800px){
  .service-split{display:flex;flex-direction:column;gap:0;margin-top:40px}
  .service-tab{padding:22px 2px;gap:16px}
