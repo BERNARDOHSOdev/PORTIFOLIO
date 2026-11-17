@@ -50,7 +50,7 @@ body::before,body::after{display:none!important}
 .hero .hero-introduction .role,.hero .hero-introduction .hero-description,.hero .hero-introduction .hero-actions{position:relative;inset:auto;width:100%;margin:0}
 .hero .hero-introduction .role{font-size:clamp(20px,1.65vw,22px);line-height:1.3;min-height:2.6em;font-weight:700;letter-spacing:-.035em}
 .hero .hero-introduction .typing-role{white-space:normal}
-.hero .hero-introduction .hero-description{display:block;max-width:min(100%,360px);color:#555;font-size:clamp(15px,1.05vw,17px);line-height:1.65}
+.hero .hero-introduction .hero-description{display:block;max-width:min(100%,360px);color:#555;font-size:clamp(13px,.95vw,15px);line-height:1.65}
 .hero .hero-introduction .primary{min-height:50px;padding:13px 21px;font-size:13px}
 @media(max-width:800px){.hero.section-shell{min-height:760px}.hero .portrait-scene{height:53%;bottom:31%}.hero-introduction{left:6%;bottom:6%;width:88%;gap:10px}.hero .hero-introduction .role{font-size:20px;min-height:2.6em}.hero .hero-introduction .hero-description{font-size:14px;line-height:1.5;max-width:44ch}.hero-social{bottom:35%;right:5%;flex-direction:column}}
 @media(max-width:480px){.hero.section-shell{min-height:720px}.hero .portrait-scene{height:50%;bottom:34%}.hero-introduction{bottom:5%;gap:9px}.hero .hero-introduction .role{font-size:18px}.hero .hero-introduction .hero-description{font-size:14px}.hero-social{bottom:37%}}
@@ -80,7 +80,7 @@ body::before,body::after{display:none!important}
   .hero .portrait-frame{inset:0;width:100%;height:100%}
   .hero .hero-introduction{order:2;position:relative;inset:auto;width:100%;margin:0;padding:28px 0 0;background:#fff;border-top:0;gap:14px}
   .hero .hero-introduction .role{min-height:1.3em;font-size:21px}
-  .hero .hero-introduction .hero-description{font-size:15px;max-width:48ch}
+  .hero .hero-introduction .hero-description{font-size:14px;max-width:48ch}
   .hero .hero-introduction .hero-actions{width:auto}
   .hero .hero-social{order:3;position:relative;inset:auto;flex-direction:row;flex-wrap:wrap;max-width:100%;align-self:flex-start;margin:20px 0 0;gap:10px}
   .hero .hero-social a{min-height:40px;font-size:12px;padding:10px 14px}
