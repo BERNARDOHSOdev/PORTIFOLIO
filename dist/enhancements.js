@@ -42,6 +42,9 @@ Object.assign(translations,{
  'Barbearia 01':'Barbershop 01','Barbearia 02':'Barbershop 02','Barbearia 03':'Barbershop 03','Ver demonstração':'View demo',
  'DISPONÍVEL PARA NOVOS PROJETOS':'AVAILABLE FOR NEW PROJECTS','Vamos dar forma':'Let’s bring','à sua próxima ideia':'your next idea to life','Vamos conversar':'Let’s talk','Sites e landing pages que apresentam negócios com clareza e transformam boas ideias em presença digital.':'Websites and landing pages that present businesses clearly and turn great ideas into a digital presence.','◉ Minas Gerais, Brasil':'◉ Minas Gerais, Brazil','NAVEGAÇÃO':'NAVIGATION','Modelos de landing page':'Landing page templates','CONTATO':'CONTACT','Voltar ao topo':'Back to top','Feito com cuidado.':'Made with care.'
 });
+Object.assign(translations,{
+ 'Pronto para colocar':'Ready to launch','sua ideia no ar?':'your idea?','Sem pressão e sem enrolação: uma conversa rápida sobre o que o seu negócio precisa para crescer online.':'No pressure and no runaround: a quick chat about what your business needs to grow online.','Chamar no WhatsApp':'Chat on WhatsApp','Resposta rápida, sem compromisso':'Quick replies, no strings attached'
+});
 const originalText = new WeakMap();
 function translatePage(language){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
