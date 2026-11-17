@@ -20,7 +20,8 @@
       syncTouch: false,
       allowNestedScroll: true,
       anchors: { offset: -(document.querySelector('.header')?.offsetHeight || 68) - 16 },
-      prevent: node => node.closest?.('textarea, select, [data-native-scroll]') || false
+      /* Textarea fora do prevent: o Lenis rola a pagina suavemente sobre o campo vazio; quando o campo tem transbordo real, o hasNestedScroll do proprio Lenis devolve o controle ao scroll nativo dele. Select continua prevenido (roda muda o valor). */
+      prevent: node => node.closest?.('select, [data-native-scroll]') || false
     });
     window.portfolioScroll = instance;
   }
