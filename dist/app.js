@@ -55,14 +55,16 @@ if(projects.length){
  const card=document.createElement('article');card.className='project-card';
  const link=document.createElement('a');link.href='project.html?id='+encodeURIComponent(project.id)+'&v=20261102-2';link.className='project-card-link';
  const visual=document.createElement('div');visual.className='project-card-visual';
- visual.classList.add('project-phone-stage');visual.dataset.project=project.id;
- if(project.cardImage||project.image){
+ visual.classList.add(project.campaignImage?'project-campaign-stage':'project-phone-stage');visual.dataset.project=project.id;
+ if(project.campaignImage){
+ const img=document.createElement('img');img.src=project.campaignImage;img.alt=project.id==='vetflow'?'Mockup conceitual do VetFlow, em desenvolvimento':'Apresentação do '+project.title+' em notebook';img.width=1536;img.height=1024;img.loading='lazy';img.decoding='async';visual.append(img);
+ }else if(project.cardImage||project.image){
  const phone=document.createElement('div');phone.className='project-phone';
  const screen=document.createElement('div');screen.className='project-phone-screen';
  const img=document.createElement('img');img.src=project.cardImage||project.image;img.alt='Tela do '+project.title+' no celular';img.width=390;img.height=844;img.loading='lazy';
  screen.append(img);phone.append(screen);visual.append(phone);
  }
- if(project.id==='vetflow'){
+ if(project.id==='vetflow'&&!project.campaignImage){
   const emblem=document.createElement('div');emblem.className='vetflow-emblem';emblem.setAttribute('aria-hidden','true');emblem.innerHTML='<span class="vetflow-cross">+</span><strong>VetFlow</strong><small>GESTÃO VETERINÁRIA</small>';
   visual.append(emblem);
  }

@@ -10,7 +10,7 @@ if(modelGrid){
  landingModels.forEach(model=>{
   const row=document.createElement('article');row.className='landing-work';
   const preview=document.createElement('a');preview.className='landing-image';preview.href=model.url;preview.target='_blank';preview.rel='noopener noreferrer';preview.setAttribute('aria-label','Abrir modelo '+model.name);
-  const image=document.createElement('img');image.src=model.asset||'assets/model-ready-'+model.image+'.webp';image.alt='Prévia da landing page '+model.name;image.width=1265;image.height=712;image.loading='lazy';
+  const image=document.createElement('img');image.src=model.asset||'assets/model-ready-'+model.image+'.webp';image.alt='Prévia da landing page '+model.name;image.width=1265;image.height=712;image.loading='lazy';image.decoding='async';
   const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');preview.append(image,arrow);
   const copy=document.createElement('div');copy.className='landing-copy';
   const category=document.createElement('small');category.textContent=model.category;

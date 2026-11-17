@@ -109,7 +109,7 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',restart
 
 const siteHeader=document.querySelector('.header');
 /* Header camaleao: assume a cor de fundo exata da faixa sob ele (medida por secao). */
-const headerZones=[['#inicio','#ffffff',false],['#sobre','#0b0b0b',true],['#tecnologias','#f8f8f7',false],['#portfolio','#000000',true],['#modelos','#f5f5f2',false],['#contato','#0a0a0a',true],['.site-footer','#f5f5f2',false]].map(function(z){var el=document.querySelector(z[0]);return el?[el,z[1],z[2]]:null}).filter(Boolean);
+const headerZones=[['#inicio','#070808',true],['#sobre','#070808',true],['#tecnologias','#f8f8f7',false],['#portfolio','#000000',true],['#modelos','#000000',true],['#contato','#0a0a0a',true],['.site-footer','#f5f5f2',false]].map(function(z){var el=document.querySelector(z[0]);return el?[el,z[1],z[2]]:null}).filter(Boolean);
 if(siteHeader&&headerZones.length){
   let zoneTick=false;
   const updateHeaderZone=function(){
