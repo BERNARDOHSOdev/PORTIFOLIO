@@ -16,7 +16,7 @@
 #portfolio .portfolio-heading h2>span{color:var(--heading-ink);text-transform:none}
 #portfolio .portfolio-heading h2 em{font:inherit;color:inherit}
 #portfolio .portfolio-heading p{display:block;align-self:end;margin:0 0 5px 40px;color:#aaa;font-size:13px;line-height:1.6;max-width:24ch;text-align:right}
-#tecnologias .expertise-heading h2{font-weight:700!important}
+#tecnologias .expertise-heading h2{font-weight:700!important;font-optical-sizing:none;font-variation-settings:'opsz' 10}
 #tecnologias .expertise-heading h2 em{font:inherit;color:inherit}
 #modelos .landing-intro.section-standard-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,36ch);align-items:end;gap:50px;margin-bottom:82px}
 #modelos .section-standard-heading{--heading-bg:#f5f5f2}
