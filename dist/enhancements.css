@@ -16,22 +16,3 @@
 @media(prefers-reduced-motion:reduce){.model-filter-trigger,.model-filter-chevron,.model-filter-option{transition:none}.model-filter-menu{animation:none}}
 @media(max-width:360px){.footer-grid{grid-template-columns:1fr}.footer-identity{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.typing-role::after{animation:none}.footer-cta,.footer-column a{transition:none}}
-
-/* Rodape claro, alinhado ao tema claro do resto do site (banda #f5f5f2, tipografia escura). */
-.site-footer{border-top-color:#e5e5e5;background:#f5f5f2;color:#171717}
-.site-footer .footer-invite{border-bottom-color:#e0e0de}
-.site-footer .footer-eyebrow{color:#686868}
-.site-footer .footer-eyebrow i{background:#111;box-shadow:none}
-.site-footer .footer-invite h2{color:#111}
-.site-footer .footer-invite h2 span{color:#a0a0a0}
-.site-footer .footer-cta{border-color:#111;background:#111;color:#fff}
-.site-footer .footer-wordmark{color:#111}
-.site-footer .footer-wordmark span{color:#8a8a8a}
-.site-footer .footer-identity p{color:#686868}
-.site-footer .footer-location{color:#686868}
-.site-footer .footer-column h3{color:#8a8a8a}
-.site-footer .footer-column a{color:#4f4f4f}
-.site-footer .footer-bottom{border-top-color:#e5e5e5}
-.site-footer .footer-bottom p{color:#686868}
-.site-footer .motion-toggle,.site-footer .back-top{color:#686868}
-@media(hover:hover) and (pointer:fine){.site-footer .footer-cta:hover{background:#2b2b2b}.site-footer .footer-column a:hover{color:#111}}
