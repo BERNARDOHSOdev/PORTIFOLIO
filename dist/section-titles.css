@@ -4,7 +4,7 @@
 .section-standard-kicker i{display:block;width:32px;height:2px;background:var(--heading-line);flex:none}
 .section-standard-heading h2{margin:0;font:800 var(--section-title-size)/var(--section-title-leading) Sora,sans-serif;letter-spacing:var(--section-title-tracking);text-transform:none;color:var(--heading-ink)}
 .section-standard-heading h2>span{display:block;text-transform:none}
-.section-standard-heading .title-outline{color:var(--heading-bg);-webkit-text-fill-color:var(--heading-bg);-webkit-text-stroke:4px var(--heading-ink);paint-order:stroke fill}
+.section-standard-heading .title-outline{color:var(--heading-bg);-webkit-text-fill-color:var(--heading-bg);-webkit-text-stroke:.12em var(--heading-ink);letter-spacing:.02em;paint-order:stroke fill}
 #portfolio{background:#000}
 #portfolio .section-standard-heading{--heading-ink:#f4f4f4;--heading-muted:#b1b1b1;--heading-line:#f4f4f4;--heading-bg:#000}
 #contato .section-standard-heading{--heading-ink:#f4f4f4;--heading-muted:#b1b1b1;--heading-line:#f4f4f4;--heading-bg:#0a0a0a}
@@ -41,7 +41,7 @@
 @media(max-width:800px){
  :root{--section-title-size:clamp(48px,15vw,68px);--section-title-leading:.92;--section-title-tracking:-.065em}
  .section-standard-kicker{font-size:13px;margin-bottom:34px;gap:12px}.section-standard-kicker i{width:26px;height:1px}
- .section-standard-heading .title-outline{-webkit-text-stroke-width:3px}
+ .section-standard-heading .title-outline{-webkit-text-stroke-width:.12em}
  #portfolio .portfolio-heading{display:block;margin-inline:6%;margin-bottom:30px}
  #portfolio .portfolio-heading .section-standard-kicker{margin-bottom:30px}
  #portfolio .portfolio-heading h2{font-size:clamp(42px,11.5vw,58px);letter-spacing:-.065em}
