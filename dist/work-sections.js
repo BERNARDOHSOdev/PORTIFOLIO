@@ -1,6 +1,5 @@
 (() => {
  const titlePatterns=[
-  ['#tecnologias .expertise-heading','Tecnologias','Áreas de','conhecimento.'],
   ['#portfolio .portfolio-heading','Portfólio','Trabalhos','selecionados.'],
   ['#modelos .landing-intro','Landing pages','Landing pages','selecionadas.'],
   ['#contato .contact-heading','Contato','Seu próximo site','começa aqui.']

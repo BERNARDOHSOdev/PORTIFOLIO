@@ -16,12 +16,6 @@
 #portfolio .portfolio-heading h2>span{color:var(--heading-ink);text-transform:none}
 #portfolio .portfolio-heading h2 em{font:inherit;color:inherit}
 #portfolio .portfolio-heading p{display:block;align-self:end;margin:0 0 5px 40px;color:#aaa;font-size:13px;line-height:1.6;max-width:24ch;text-align:right}
-#tecnologias .expertise-heading{padding-bottom:54px}
-#tecnologias .section-standard-heading{--heading-ink:#f4f4f4;--heading-muted:#b1b1b1;--heading-line:#f4f4f4;--heading-bg:#000}
-#tecnologias .expertise-heading .section-standard-kicker{margin-bottom:44px}
-#tecnologias .expertise-heading h2{font:800 var(--section-title-size)/var(--section-title-leading) Sora,sans-serif;letter-spacing:var(--section-title-tracking)}
-#tecnologias .expertise-heading h2>span{color:var(--heading-ink);text-transform:none}
-#tecnologias .expertise-heading h2:before{content:none}
 #tecnologias .expertise-heading h2 em{font:inherit;color:inherit}
 #modelos .landing-intro.section-standard-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,36ch);align-items:end;gap:50px;margin-bottom:82px}
 #modelos .section-standard-heading{--heading-bg:#f5f5f2}
@@ -43,9 +37,6 @@
  #portfolio .portfolio-heading .section-standard-kicker{margin-bottom:30px}
  #portfolio .portfolio-heading h2{font-size:clamp(42px,11.5vw,58px);letter-spacing:-.065em}
  #portfolio .portfolio-heading p{margin:24px 0 0;text-align:left;max-width:30ch}
- #tecnologias .expertise-heading{padding-bottom:38px}
- #tecnologias .expertise-heading .section-standard-kicker{margin-bottom:32px}
- #tecnologias .expertise-heading h2{font-size:clamp(38px,10.2vw,52px)}
  #modelos .landing-intro.section-standard-heading{display:block;margin-bottom:52px}
  #modelos .landing-intro>.section-standard-kicker{margin-bottom:30px}
  #modelos .landing-intro h2{font-size:clamp(48px,14vw,66px)}
