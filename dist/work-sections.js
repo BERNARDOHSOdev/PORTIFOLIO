@@ -69,6 +69,7 @@
   rail.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();move(event.key==='ArrowRight'?1:-1)}});
   rail.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(rail);sync();
    let drag=null,dragMoved=false;
+   rail.addEventListener('dragstart',event=>event.preventDefault());
    rail.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;drag={x:event.clientX,left:rail.scrollLeft};dragMoved=false;rail.classList.add('dragging')});
    addEventListener('pointermove',event=>{if(!drag)return;const dx=event.clientX-drag.x;if(Math.abs(dx)>6)dragMoved=true;rail.scrollLeft=drag.left-dx},{passive:true});
    const endDrag=()=>{if(!drag)return;drag=null;rail.classList.remove('dragging')};

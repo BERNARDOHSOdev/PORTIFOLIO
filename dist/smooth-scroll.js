@@ -20,7 +20,7 @@
       syncTouch: false,
       allowNestedScroll: true,
       anchors: { offset: -(document.querySelector('.header')?.offsetHeight || 68) - 16 },
-      prevent: node => node.matches?.('textarea, select, [data-native-scroll]') || false
+      prevent: node => node.closest?.('textarea, select, [data-native-scroll]') || false
     });
     window.portfolioScroll = instance;
   }

@@ -23,7 +23,7 @@
 #modelos.landing-carousel .landing-intro h2{font:500 clamp(24px,3vw,38px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#fff}
 #modelos.landing-carousel .landing-intro h2>span{display:inline;color:#fff;-webkit-text-stroke:0;-webkit-text-fill-color:currentColor}
 #modelos.landing-carousel .landing-intro h2>span+span:before{content:' '}
-#modelos.landing-carousel .model-grid{display:flex;flex-direction:row;align-items:start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 5.5% 24px;scroll-padding-inline:5.5%;scrollbar-width:none;overscroll-behavior-x:contain}
+#modelos.landing-carousel .model-grid{display:flex;flex-direction:row;align-items:start;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 5.5% 24px;scroll-padding-inline:5.5%;scrollbar-width:none;overscroll-behavior-x:contain}
 #modelos.landing-carousel .model-grid::-webkit-scrollbar{display:none}
 #modelos.landing-carousel .landing-work{display:flex;flex-direction:column;flex:0 0 clamp(280px,30vw,440px);gap:20px;scroll-snap-align:start;min-width:0}
 #modelos.landing-carousel .landing-work .landing-image{order:0;width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff20;border-radius:20px;background:#111415}
