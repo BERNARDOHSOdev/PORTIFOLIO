@@ -9,7 +9,7 @@ if(modelGrid){
  modelGrid.replaceChildren();
  landingModels.forEach(model=>{
   const row=document.createElement('article');row.className='landing-work';
-  const preview=document.createElement('a');preview.className='landing-image';preview.href=model.url;preview.target='_blank';preview.rel='noopener noreferrer';preview.setAttribute('aria-label','Abrir modelo '+model.name);
+  const preview=document.createElement('a');preview.className='landing-image';preview.href=model.url;preview.target='_blank';preview.rel='noopener noreferrer';preview.draggable=false;preview.setAttribute('aria-label','Abrir modelo '+model.name);
   const image=document.createElement('img');image.src=model.asset||'assets/model-ready-'+model.image+'.webp';image.alt='Prévia da landing page '+model.name;image.width=1265;image.height=712;image.loading='lazy';image.decoding='async';image.draggable=false;
   const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');preview.append(image,arrow);
   const copy=document.createElement('div');copy.className='landing-copy';
@@ -17,7 +17,7 @@ if(modelGrid){
   const title=document.createElement('h3');title.textContent=model.name;
   const description=document.createElement('p');description.textContent=model.description;
   const features=document.createElement('ul');['Landing page','Layout responsivo','Desenvolvimento web'].forEach(text=>{const item=document.createElement('li');item.textContent=text;features.append(item)});
-  const link=document.createElement('a');link.className='landing-link';link.href=model.url;link.target='_blank';link.rel='noopener noreferrer';link.append(document.createTextNode('Ver demonstração'));const icon=document.createElement('span');icon.textContent='↗';icon.setAttribute('aria-hidden','true');link.append(icon);
+  const link=document.createElement('a');link.className='landing-link';link.href=model.url;link.target='_blank';link.rel='noopener noreferrer';link.draggable=false;link.append(document.createTextNode('Ver demonstração'));const icon=document.createElement('span');icon.textContent='↗';icon.setAttribute('aria-hidden','true');link.append(icon);
   copy.append(category,title,description,features,link);row.append(preview,copy);modelGrid.append(row);
  });
 }

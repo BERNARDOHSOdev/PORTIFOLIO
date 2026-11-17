@@ -57,7 +57,7 @@
  const rail=landings?.querySelector('.model-grid');
  if(rail){
   landings.classList.add('landing-carousel');
-  rail.setAttribute('data-native-scroll','');
+  rail.setAttribute('data-lenis-prevent-horizontal','');
   rail.setAttribute('aria-label','Landing pages');
   const controls=document.createElement('div');controls.className='landing-controls';
   controls.innerHTML='<button type="button" aria-label="Landing pages anteriores">←</button><button type="button" aria-label="Próximas landing pages">→</button>';
