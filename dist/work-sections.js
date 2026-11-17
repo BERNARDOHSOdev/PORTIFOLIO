@@ -68,11 +68,13 @@
   prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
   rail.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();move(event.key==='ArrowRight'?1:-1)}});
   rail.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(rail);sync();
-   let drag=null,dragMoved=false;
+   let drag=null,dragMoved=false,glideId=0,velPx=0,lastX=0,lastT=0;
+   const stopGlide=()=>{if(glideId){cancelAnimationFrame(glideId);glideId=0}};
    rail.addEventListener('dragstart',event=>event.preventDefault());
-   rail.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;drag={x:event.clientX,left:rail.scrollLeft};dragMoved=false;rail.classList.add('dragging')});
-   addEventListener('pointermove',event=>{if(!drag)return;const dx=event.clientX-drag.x;if(Math.abs(dx)>6)dragMoved=true;rail.scrollLeft=drag.left-dx},{passive:true});
-   const endDrag=()=>{if(!drag)return;drag=null;rail.classList.remove('dragging')};
+   rail.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;stopGlide();drag={x:event.clientX,left:rail.scrollLeft};velPx=0;lastX=event.clientX;lastT=performance.now();dragMoved=false;rail.classList.add('dragging')});
+   addEventListener('pointermove',event=>{if(!drag)return;const dx=event.clientX-drag.x;if(Math.abs(dx)>6)dragMoved=true;rail.scrollLeft=drag.left-dx;const now=performance.now(),dt=now-lastT;if(dt>0){velPx=velPx*.7+(-(event.clientX-lastX)/dt)*.3;lastX=event.clientX;lastT=now}},{passive:true});
+   const glide=now=>{if(!lastT)lastT=now;const dt=Math.min(48,now-lastT);lastT=now;rail.scrollLeft+=velPx*dt;velPx*=Math.pow(.94,dt/16);const max=rail.scrollWidth-rail.clientWidth;if(Math.abs(velPx)>.35&&rail.scrollLeft>0&&rail.scrollLeft<max){glideId=requestAnimationFrame(glide)}else{glideId=0}};
+   const endDrag=()=>{if(!drag)return;drag=null;rail.classList.remove('dragging');if(!reduce.matches&&!document.documentElement.classList.contains('paused')&&Math.abs(velPx)>.6&&performance.now()-lastT<90){velPx=Math.max(-3.5,Math.min(3.5,velPx));lastT=0;glideId=requestAnimationFrame(glide)}};
    addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
    rail.addEventListener('click',event=>{if(dragMoved){event.preventDefault();event.stopPropagation()}},true);
  }

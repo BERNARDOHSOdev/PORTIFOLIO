@@ -23,19 +23,19 @@
 #modelos.landing-carousel .landing-intro h2{font:500 clamp(24px,3vw,38px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#fff}
 #modelos.landing-carousel .landing-intro h2>span{display:inline;color:#fff;-webkit-text-stroke:0;-webkit-text-fill-color:currentColor}
 #modelos.landing-carousel .landing-intro h2>span+span:before{content:' '}
-#modelos.landing-carousel .model-grid{display:flex;flex-direction:row;align-items:start;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 5.5% 24px;scroll-padding-inline:5.5%;scrollbar-width:none;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
+#modelos.landing-carousel .model-grid{display:flex;flex-direction:row;align-items:start;gap:22px;overflow-x:auto;padding:0 5.5% 24px;scrollbar-width:none;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
 #modelos.landing-carousel .model-grid::-webkit-scrollbar{display:none}
-#modelos.landing-carousel .landing-work{display:flex;flex-direction:column;flex:0 0 clamp(280px,30vw,440px);gap:20px;scroll-snap-align:start;min-width:0}
-#modelos.landing-carousel .landing-work .landing-image{order:0;width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff20;border-radius:20px;background:#111415}
+#modelos.landing-carousel .landing-work{display:flex;flex-direction:column;flex:0 0 min(60vw,880px);gap:20px;min-width:0}
+#modelos.landing-carousel .landing-work .landing-image{order:0;width:100%;aspect-ratio:1265/712;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff20;border-radius:20px;background:#111415}
 #modelos.landing-carousel .landing-image .landing-placeholder{position:static;display:block;width:auto;height:auto;border-radius:0;background:none;color:#72797c;font:500 28px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.03em}
 #modelos.landing-carousel .landing-image>span:last-child:not(.landing-placeholder){width:38px;height:38px;background:#252a2c;color:#ccc;right:16px;bottom:16px;font-size:20px}
 #modelos.landing-carousel .landing-copy{width:100%}
-#modelos.landing-carousel .landing-copy>small{color:#9da5a8;font-size:11px}
-#modelos.landing-carousel .landing-copy h3{font:600 24px/1.15 'Space Grotesk',sans-serif;color:#f4f4f4;letter-spacing:-.035em;margin:10px 0 12px}
+#modelos.landing-carousel .landing-copy>small{color:#9da5a8;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#modelos.landing-carousel .landing-copy h3{font:600 clamp(22px,2vw,30px)/1.12 'Space Grotesk',sans-serif;color:#f4f4f4;letter-spacing:-.03em;margin:10px 0 12px}
 #modelos.landing-carousel .landing-copy>p{display:none}
 #modelos.landing-carousel .landing-copy ul{border:0;padding:0;margin:0 0 12px;gap:6px}
-#modelos.landing-carousel .landing-copy li{font-size:10px;border:1px solid #ffffff29;border-radius:20px;padding:6px 9px;color:#afb5b7}
-#modelos.landing-carousel .landing-link{font-size:12px;color:#ddd;min-height:40px;border-color:#555}
+#modelos.landing-carousel .landing-copy li{font-size:11.5px;border:1px solid #ffffff29;border-radius:20px;padding:7px 12px;color:#afb5b7}
+#modelos.landing-carousel .landing-link{font-size:13px;color:#ddd;min-height:40px;border-color:#555}
 #portfolio.work-editorial .project-card-visual img{transition:transform 1.4s var(--ease-out)}
 @media(hover:hover) and (pointer:fine){#portfolio.work-editorial .project-card-link:hover .project-card-visual img{transform:scale(1.025)}}
 .landing-controls{display:flex;gap:10px;flex:none}
@@ -68,7 +68,7 @@
  #modelos.landing-carousel{padding-top:44px;padding-bottom:60px}
  #modelos.landing-carousel .landing-intro{flex-direction:row;align-items:center}
  #modelos.landing-carousel .landing-intro h2{font-size:24px}
- #modelos.landing-carousel .landing-work{flex-basis:82vw}
+ #modelos.landing-carousel .landing-work{flex-basis:86vw}
  .landing-controls button{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){#portfolio.work-editorial .project-card{position:relative;top:auto}}
