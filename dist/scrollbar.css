@@ -1,0 +1,7 @@
+/* Barra de rolagem da página na mesma cor do fundo, com um indicador cinza discreto. */
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#2a2a2e #060607;scrollbar-width:thin}}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:#060607}
+html::-webkit-scrollbar-thumb{background:#2a2a2e;border-radius:999px;border:2px solid #060607}
+html::-webkit-scrollbar-thumb:hover{background:#44444a}
+html::-webkit-scrollbar-corner{background:#060607}
