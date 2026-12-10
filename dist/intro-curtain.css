@@ -1,0 +1,12 @@
+/* Saída da intro: a tela sobe como uma cortina e revela o site por baixo. */
+.welcome{transition:transform 1.35s cubic-bezier(.76,0,.24,1),border-radius 1.35s cubic-bezier(.76,0,.24,1);will-change:transform}
+.welcome .welcome-content{transition:transform 1.1s cubic-bezier(.76,0,.24,1),opacity .7s ease}
+.welcome .welcome-skip{transition:opacity .4s ease}
+.welcome.leaving{opacity:1!important;transform:translate3d(0,-100%,0)!important;border-radius:0 0 50% 50%/0 0 14vh 14vh;pointer-events:none}
+.welcome.leaving .welcome-content{transform:translate3d(0,-18vh,0);opacity:0}
+.welcome.leaving .welcome-skip{opacity:0}
+/* O site entra com um leve movimento enquanto a cortina sobe. */
+.welcome.leaving ~ header,.welcome.leaving ~ main{animation:site-reveal 1.5s cubic-bezier(.22,1,.36,1) both}
+@keyframes site-reveal{from{transform:translate3d(0,6vh,0) scale(.985);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.welcome,.welcome .welcome-content{transition:none}.welcome.leaving{transform:none!important;opacity:0!important;border-radius:0}.welcome.leaving ~ header,.welcome.leaving ~ main{animation:none}}
+.paused .welcome.leaving ~ header,.paused .welcome.leaving ~ main{animation:none}

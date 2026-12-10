@@ -24,7 +24,7 @@ function finishIntro(immediate=false){
  pageContent.forEach(el=>el.inert=false);
  if(welcome.contains(document.activeElement)) (previousFocus?.isConnected?previousFocus:document.querySelector('.brand')).focus({preventScroll:true});
  const hide=()=>{welcome.hidden=true;welcome.classList.remove('leaving');};
- if(immediate||reduced.matches)hide();else exitTimer=setTimeout(hide,700);
+ if(immediate||reduced.matches)hide();else exitTimer=setTimeout(hide,1450);
 }
 function playIntro(){
  clearTimeout(introTimer);clearTimeout(exitTimer);previousFocus=document.activeElement;
