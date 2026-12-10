@@ -26,20 +26,22 @@ function finishIntro(immediate=false){
  const hide=()=>{welcome.hidden=true;welcome.classList.remove('leaving');};
  if(immediate||reduced.matches)hide();else exitTimer=setTimeout(hide,1450);
 }
-function playIntro(){
+function playIntro(replay=false){
  clearTimeout(introTimer);clearTimeout(exitTimer);previousFocus=document.activeElement;
  root.classList.remove('intro-lock');
  document.querySelectorAll('header,main,footer').forEach(el=>el.hidden=false);
  welcome.hidden=false;welcome.classList.remove('leaving');introActive=true;root.classList.add('intro-running');
  pageContent.forEach(el=>el.inert=true);
- // Restart only this occasional, explicitly replayable sequence.
- welcome.getAnimations({subtree:true}).forEach(animation=>{animation.cancel();animation.play();});
+ // Na primeira vez a animação só começa quando o logo já carregou; no replay ela reinicia.
+ if(replay)welcome.getAnimations({subtree:true}).forEach(animation=>{animation.cancel();animation.play();});
  skipIntro.focus({preventScroll:true});
- introTimer=setTimeout(()=>finishIntro(),reduced.matches||paused?900:3100);
+ const logo=welcome.querySelector('.welcome-logo-img');
+ const ready=logo&&!logo.complete?Promise.race([logo.decode().catch(()=>{}),new Promise(r=>setTimeout(r,800))]):Promise.resolve();
+ ready.then(()=>{if(!introActive)return;welcome.classList.add('is-ready');introTimer=setTimeout(()=>finishIntro(),reduced.matches||paused?900:3100);});
 }
 skipIntro.addEventListener('click',()=>finishIntro(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&introActive)finishIntro(true);});
-document.querySelector('.replay-intro')?.addEventListener('click',playIntro);
+document.querySelector('.replay-intro')?.addEventListener('click',()=>playIntro(true));
 reduced.addEventListener('change',()=>{if(reduced.matches)finishIntro(true);});
 if(!reduced.matches&&(!location.hash||location.hash==='#inicio')){
   playIntro();
