@@ -1,0 +1,167 @@
+/* Lote 2026-12-10: sobreposição do nome no hero, brilho do cursor no header e no CTA final,
+   botões em pílula escura com borda metálica e selo/certificado do MedScan.
+   Carregado por último. Para desfazer, remova o <link> deste arquivo (e o de lote-2026-12-10.js). */
+
+/* ---------- Hero: o topo do cabelo entra no nome, por cima do canto inferior direito do "O" ----------
+   Tudo é medido em função do tamanho da fonte do nome (--hf), então a composição se mantém em qualquer largura. */
+@media (min-width:801px){
+  /* O nome ocupa exatamente a largura do conteúdo (6% a 94%, igual ao texto da esquerda e aos botões sociais),
+     com um espaço normal entre as palavras; o tamanho da fonte acompanha a largura da tela. */
+  .hero{--hf:6.86vw}
+  .hero h1{left:6%!important;right:6%!important;justify-content:space-between!important;gap:0!important;margin-top:40px!important;font-size:var(--hf)!important}
+  /* Foto na escala anterior (mostra até o antebraço); o topo do cabelo entra no espaço entre as palavras. */
+  .hero .portrait-scene{
+    left:calc(50% + .04 * var(--hf) - 27.78vw);
+    width:54.9vw;
+    max-width:none;
+    transform:none;
+    top:calc(64px + .94 * var(--hf) - 2.917vw);
+    height:calc(100% + 140px - 64px - .94 * var(--hf) + 2.917vw);
+  }
+  .hero .portrait-frame img{object-position:50% 0}
+}
+
+/* ---------- Brilho do cursor também no header e no CTA final ----------
+   O header fica fixo no topo com fundo próprio: o brilho é redesenhado dentro dele, na mesma posição
+   (variáveis --glow-x/--glow-y do cursor-glow.js, presas à janela com background-attachment:fixed). */
+.header{isolation:isolate}
+.header::before,.header.header-dark::before{content:'';animation:none;position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(450px circle at var(--glow-x,-900px) var(--glow-y,-900px),rgba(255,255,255,.09),rgba(255,255,255,.03) 45%,transparent 100%) fixed;
+  opacity:0;transition:opacity .6s ease}
+html.glow-on .header::before,html.glow-on .header.header-dark::before{opacity:1}
+html.paused .header::before{display:none}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.header::before{display:none}}
+/* O CTA final tinha um fundo opaco por cima do brilho: agora é transparente e o degradê vira uma camada suave. */
+#contato.contact-section{background:transparent!important}
+.landing-showcase::before{background:transparent!important}
+
+/* ---------- Botões: pílula escura e brilhante, borda fina metálica e brilho suave ---------- */
+:is(.hero .button.primary,#contato .contact-cta,.medscan-links a,.hero .hero-social a,#modelos .landing-link,.work-stack-card .work-stack-more,.case-actions .case-action){
+  --btn-rim:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.16) 38%,rgba(255,255,255,.07) 62%,rgba(255,255,255,.3) 100%);
+  --btn-fill:linear-gradient(180deg,#2a2a2e 0%,#151517 48%,#0b0b0c 100%);
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:999px;
+  background:var(--btn-fill) padding-box,var(--btn-rim) border-box;
+  color:#fff;-webkit-text-fill-color:#fff;font:500 14px/1 'Space Grotesk',Sora,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 28px -12px rgba(0,0,0,.9),0 0 26px -6px rgba(255,255,255,.16);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,color .2s ease}
+/* Aro mais claro que acende no hover (camada própria para poder animar a opacidade). */
+:is(.hero .button.primary,#contato .contact-cta,.medscan-links a,.hero .hero-social a,#modelos .landing-link,.work-stack-card .work-stack-more,.case-actions .case-action)::before{
+  content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.35) 40%,rgba(255,255,255,.18) 60%,rgba(255,255,255,.7) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s ease}
+:is(.hero .button.primary,#contato .contact-cta,.medscan-links a,.hero .hero-social a,#modelos .landing-link,.case-actions .case-action):hover,
+.work-stack-card:hover .work-stack-more{
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.06),0 16px 34px -14px rgba(0,0,0,.95),0 0 34px -4px rgba(255,255,255,.26)}
+:is(.hero .button.primary,#contato .contact-cta,.medscan-links a,.hero .hero-social a,#modelos .landing-link,.case-actions .case-action):hover::before,
+.work-stack-card:hover .work-stack-more::before{opacity:1}
+:is(.hero .button.primary,#contato .contact-cta,.medscan-links a,.hero .hero-social a,#modelos .landing-link,.case-actions .case-action):active{transform:translateY(0) scale(.98)}
+:is(.hero .button.primary,#contato .contact-cta,.medscan-links a,.hero .hero-social a,#modelos .landing-link,.case-actions .case-action):focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* Secundários: mesma pílula, mais discreta (aro mais apagado, sem halo, texto levemente cinza). */
+:is(#contato .contact-cta-secondary,.medscan-links a+a,.hero .hero-social a,#modelos .landing-link,.work-stack-card .work-stack-more,.case-actions .case-action-secondary){
+  --btn-rim:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.1) 40%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.16) 100%);
+  --btn-fill:linear-gradient(180deg,#1a1a1d 0%,#0e0e10 55%,#09090a 100%);
+  color:#d9d9de;-webkit-text-fill-color:#d9d9de;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 22px -12px rgba(0,0,0,.9)}
+:is(#contato .contact-cta-secondary,.medscan-links a+a,.hero .hero-social a,#modelos .landing-link,.case-actions .case-action-secondary):hover,
+.work-stack-card:hover .work-stack-more{color:#fff;-webkit-text-fill-color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 28px -14px rgba(0,0,0,.95),0 0 22px -6px rgba(255,255,255,.16)}
+:is(#contato .contact-cta-secondary,.medscan-links a+a,.hero .hero-social a,#modelos .landing-link,.case-actions .case-action-secondary)::before,
+.work-stack-card .work-stack-more::before{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.2) 45%,rgba(255,255,255,.4))}
+
+/* Tamanhos por contexto */
+#inicio .button.primary{min-height:52px;padding:0 26px;gap:18px;font-size:14px}
+#inicio .button.primary span{font-size:16px}
+#contato .contact-cta:not(#_){min-height:60px;padding:0 clamp(30px,3.2vw,42px);font-size:15px}
+#contato .contact-cta-primary:hover,#contato .contact-cta-secondary:hover{background:var(--btn-fill) padding-box,var(--btn-rim) border-box}
+#inicio .hero-social a{min-height:40px;padding:0 16px;gap:9px;font-size:12px;justify-content:flex-start}
+#inicio .hero-social a>span:last-child{color:inherit;-webkit-text-fill-color:currentColor;opacity:.6}
+#inicio .hero-social img{filter:invert(1)}
+#inicio .hero-social .linkedin-mark{background:#f4f4f5;color:#0a0a0a;-webkit-text-fill-color:#0a0a0a}
+#modelos .landing-link{min-height:44px;padding:0 20px;gap:14px;font-size:13px;border-bottom:1px solid transparent;margin-top:6px}
+#portfolio .work-stack-card .work-stack-more{min-height:42px;padding:0 20px;gap:10px;margin-top:18px;font-size:13px;border-bottom:1px solid transparent}
+.medscan-links a:not(#_){min-height:48px;padding:0 24px;font-size:14px}
+.medscan-links a:hover,body.case-dollartrack .medscan-links a:hover{background:var(--btn-fill) padding-box,var(--btn-rim) border-box;color:#fff;-webkit-text-fill-color:#fff}
+body.case-dollartrack .medscan-links a:not(#_){border-color:transparent;color:#fff}
+body.case-dollartrack .medscan-links a+a:not(#_){color:#d9d9de;-webkit-text-fill-color:#d9d9de}
+body.case-dollartrack .medscan-links a+a:not(#_):hover{color:#fff;-webkit-text-fill-color:#fff}
+
+/* Botões redondos (setas do carrossel e seta do card) no mesmo acabamento. */
+#modelos .landing-controls button,.work-stack-arrow{
+  border:1px solid transparent;color:#fff;
+  background:linear-gradient(180deg,#2a2a2e 0%,#141416 50%,#0b0b0c 100%) padding-box,linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.1) 45%,rgba(255,255,255,.28)) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px -10px rgba(0,0,0,.9),0 0 24px -6px rgba(255,255,255,.18);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,opacity .2s}
+#modelos .landing-controls button:not(:disabled):hover{background:linear-gradient(180deg,#323236 0%,#18181a 50%,#0d0d0e 100%) padding-box,linear-gradient(180deg,#fff,rgba(255,255,255,.25) 45%,rgba(255,255,255,.55)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 30px -4px rgba(255,255,255,.3);transform:translateY(-2px)}
+.work-stack-card:hover .work-stack-arrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 34px -4px rgba(255,255,255,.32)}
+
+@media (max-width:800px){
+  #inicio .button.primary{min-height:48px;padding:0 22px;font-size:13px}
+  #inicio .hero-social a{min-height:40px;font-size:12px;padding:0 14px}
+  #contato .contact-cta:not(#_){min-height:56px}
+}
+@media (max-width:480px){
+  #inicio .button.primary{font-size:12px;gap:10px;padding:0 18px;min-height:46px}
+  #inicio .hero-social{gap:8px}
+  #inicio .hero-social a{font-size:11px;padding:0 12px;gap:7px;min-height:38px}
+  #inicio .hero-social img,#inicio .hero-social svg,#inicio .hero-social .linkedin-mark{width:14px;height:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(#inicio .button.primary,#contato .contact-cta,.medscan-links a,#inicio .hero-social a,#modelos .landing-link,.work-stack-card .work-stack-more,.case-actions .case-action,#modelos .landing-controls button,.work-stack-arrow){transition:none}
+  :is(#inicio .button.primary,#contato .contact-cta,.medscan-links a,#inicio .hero-social a,#modelos .landing-link,.case-actions .case-action,#modelos .landing-controls button):hover,.work-stack-card:hover .work-stack-more{transform:none}
+}
+
+/* ---------- MedScan: selo de premiação no card ---------- */
+.work-stack-seal{position:absolute;top:16px;right:16px;z-index:2;display:grid;place-items:center;width:132px;height:132px;border-radius:50%;
+  background:radial-gradient(circle at 50% 28%,#2e2e33 0%,#151517 58%,#0a0a0b 100%) padding-box,linear-gradient(160deg,#fff 0%,rgba(255,255,255,.22) 38%,rgba(255,255,255,.08) 62%,rgba(255,255,255,.55) 100%) border-box;
+  border:1px solid transparent;color:#f5f5f7;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 36px -12px rgba(0,0,0,.95),0 0 34px -6px rgba(255,255,255,.24);
+  transform:rotate(-8deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* Com o selo no canto direito, o indicador "No ar" passa para o lado dele. */
+.work-stack-seal~.work-stack-badge,.work-stack-inner:has(.work-stack-seal) .work-stack-badge{right:164px;top:24px}
+.work-stack-card:hover .work-stack-seal{transform:rotate(0deg) scale(1.03)}
+.work-stack-seal>svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);overflow:visible}
+.work-stack-seal .seal-ring{font:600 7.8px/1 'Space Grotesk',Sora,sans-serif;text-transform:uppercase;fill:rgba(245,245,247,.82)}
+.work-stack-seal .seal-core{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;width:66px;height:66px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.1),transparent 70%)}
+.work-stack-seal .seal-medal{width:13px;height:13px;margin-bottom:1px;fill:none;stroke:#f5f5f7;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.work-stack-seal .seal-medal .seal-star{fill:#f5f5f7;stroke:none}
+.work-stack-seal strong{font:300 24px/1 'Jost','Futura',Arial,sans-serif;letter-spacing:.02em}
+.work-stack-seal small{font:600 7.5px/1 'Space Grotesk',Sora,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,245,247,.75);margin-right:-.24em}
+@media (max-width:800px){
+  .work-stack-seal{top:10px;right:10px;width:96px;height:96px}
+  .work-stack-inner:has(.work-stack-seal) .work-stack-badge{right:auto;left:12px;top:12px}
+  .work-stack-seal>svg{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+  .work-stack-seal .seal-core{width:46px;height:46px}
+  .work-stack-seal .seal-medal{width:10px;height:10px}
+  .work-stack-seal strong{font-size:17px}
+  .work-stack-seal small{font-size:6px}
+}
+@media (prefers-reduced-motion:reduce){.work-stack-seal{transition:none}.work-stack-card:hover .work-stack-seal{transform:rotate(-8deg)}}
+
+/* ---------- MedScan: certificado na parte "Sobre o projeto" ---------- */
+.medscan-award{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin:clamp(56px,7vw,96px) 0 0;padding-top:clamp(40px,5vw,64px);border-top:1px solid rgba(255,255,255,.1)}
+.medscan-award-thumb{display:block;width:100%;padding:0;border:1px solid transparent;border-radius:18px;overflow:hidden;cursor:zoom-in;
+  background:#0b0b0c padding-box,linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 45%,rgba(255,255,255,.22)) border-box;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 40px -12px rgba(255,255,255,.14);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.medscan-award-thumb img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.medscan-award-thumb:hover{transform:translateY(-4px);box-shadow:0 50px 100px -40px rgba(0,0,0,.95),0 0 50px -10px rgba(255,255,255,.24)}
+.medscan-award-thumb:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.medscan-award figcaption{display:grid;gap:14px;max-width:34ch}
+.medscan-award figcaption span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fa39d}
+.medscan-award figcaption strong{font:300 clamp(22px,2.2vw,32px)/1.3 'Jost','Futura',Arial,sans-serif;letter-spacing:.04em;color:#f4f4f5}
+.medscan-award figcaption small{font-size:13px;color:#a1a1aa}
+.medscan-award-dialog{max-width:min(1200px,94vw);max-height:92vh;padding:0;border:0;border-radius:16px;background:transparent;overflow:visible}
+.medscan-award-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+.medscan-award-dialog img{display:block;max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:16px;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+.medscan-award-close{position:absolute;top:-14px;right:-14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff;font-size:16px;border:1px solid transparent;
+  background:linear-gradient(180deg,#2a2a2e,#0b0b0c) padding-box,linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.12) 45%,rgba(255,255,255,.3)) border-box;box-shadow:0 0 24px -6px rgba(255,255,255,.25)}
+@media (max-width:800px){
+  .medscan-award{grid-template-columns:1fr;gap:22px}
+  .medscan-award-close{top:8px;right:8px}
+}
+@media (prefers-reduced-motion:reduce){.medscan-award-thumb{transition:none}.medscan-award-thumb:hover{transform:none}}
+
+/* Capas dos cards: alinha pela esquerda para não cortar o logo da barra lateral. */
+.work-stack-media img{object-position:0 0}

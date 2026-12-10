@@ -50,7 +50,7 @@ body::before,body::after{display:none!important}
 .hero .hero-introduction .role,.hero .hero-introduction .hero-description,.hero .hero-introduction .hero-actions{position:relative;inset:auto;width:100%;margin:0}
 .hero .hero-introduction .role{font-size:clamp(20px,1.65vw,22px);line-height:1.3;min-height:2.6em;font-weight:700;letter-spacing:-.035em}
 .hero .hero-introduction .typing-role{white-space:normal}
-.hero .hero-introduction .hero-description{display:block;max-width:min(100%,360px);color:#555;font-size:clamp(15px,1.05vw,17px);line-height:1.65}
+.hero .hero-introduction .hero-description{display:block;max-width:min(100%,360px);color:#555;font-size:clamp(13px,.95vw,15px);line-height:1.65}
 .hero .hero-introduction .primary{min-height:50px;padding:13px 21px;font-size:13px}
 @media(max-width:800px){.hero.section-shell{min-height:760px}.hero .portrait-scene{height:53%;bottom:31%}.hero-introduction{left:6%;bottom:6%;width:88%;gap:10px}.hero .hero-introduction .role{font-size:20px;min-height:2.6em}.hero .hero-introduction .hero-description{font-size:14px;line-height:1.5;max-width:44ch}.hero-social{bottom:35%;right:5%;flex-direction:column}}
 @media(max-width:480px){.hero.section-shell{min-height:720px}.hero .portrait-scene{height:50%;bottom:34%}.hero-introduction{bottom:5%;gap:9px}.hero .hero-introduction .role{font-size:18px}.hero .hero-introduction .hero-description{font-size:14px}.hero-social{bottom:37%}}
@@ -64,7 +64,7 @@ body::before,body::after{display:none!important}
 .hero h1{font-size:clamp(44px,7.7vw,142px);gap:.13em}
 @media(max-width:800px){.hero h1{font-size:7.5vw;gap:.1em}.hero h1 .hero-outline{-webkit-text-stroke:3px #151515}}
 .hero .hero-introduction .role{min-height:1.3em}
-.header{height:88px}.hero.section-shell{height:calc(100svh - 88px)}
+.header{height:88px}.hero.section-shell{height:100svh}
 .header .brand.wordmark{font-size:18px}.header nav a{font-size:14px}
 .hero .portrait-scene:hover img,.hero .portrait-scene:focus-within img{filter:grayscale(1);transform:none}
 .hero .portrait-scene .portrait-frame img.is-highlighted{filter:grayscale(0);transform:scale(1.025)}
@@ -80,7 +80,7 @@ body::before,body::after{display:none!important}
   .hero .portrait-frame{inset:0;width:100%;height:100%}
   .hero .hero-introduction{order:2;position:relative;inset:auto;width:100%;margin:0;padding:28px 0 0;background:#fff;border-top:0;gap:14px}
   .hero .hero-introduction .role{min-height:1.3em;font-size:21px}
-  .hero .hero-introduction .hero-description{font-size:15px;max-width:48ch}
+  .hero .hero-introduction .hero-description{font-size:14px;max-width:48ch}
   .hero .hero-introduction .hero-actions{width:auto}
   .hero .hero-social{order:3;position:relative;inset:auto;flex-direction:row;flex-wrap:wrap;max-width:100%;align-self:flex-start;margin:20px 0 0;gap:10px}
   .hero .hero-social a{min-height:40px;font-size:12px;padding:10px 14px}
@@ -99,7 +99,7 @@ body::before,body::after{display:none!important}
 .header{background:#111111f2!important;border-color:#383838!important;box-shadow:0 12px 35px #0003!important;color:#f5f5f5}
 .header .wordmark,.header nav a.active{color:#f5f5f5!important}.header .wordmark span,.header nav a{color:#aaa!important}.header nav a.active:after{background:#f5f5f5}.header .language-switch{filter:none}
 body{background:#fff}
-.header{position:relative;top:auto;width:100%;height:88px;margin:0;border:0;border-radius:0;background:#fff!important;backdrop-filter:none;box-shadow:none!important;color:#151515}.header .nav-wrap{padding:0 6%}.header .wordmark,.header nav a.active{color:#151515!important}.header .wordmark span,.header nav a{color:#777!important}.header nav a.active:after{background:#111}.header .language-switch{filter:invert(1)}
+.header{position:sticky;top:0;z-index:60;width:100%;height:88px;margin:0;border:0;border-bottom:1px solid #ececec;border-bottom-color:#ececec!important;border-radius:0;background:#fff!important;backdrop-filter:none;box-shadow:0 14px 34px #0000000a!important;color:#151515}.header .nav-wrap{padding:0 6%}.header .wordmark,.header nav a.active{color:#151515!important}.header .wordmark span,.header nav a{color:#777!important}.header nav a.active:after{background:#111}.header .language-switch{filter:invert(1)}
 @media(max-width:800px){.header{height:72px;margin:0;width:100%}.header .nav-wrap{padding:0 4%}}
 @media(max-width:390px){.header .nav-wrap{padding:0 10px}}
 
@@ -110,3 +110,34 @@ body{background:#fff}
 .landing-showcase{border-top-color:#ffffff16}.contact-section{border-top-color:#ffffff16}
 
 .connect{position:relative;isolation:isolate;color:#f3f3f3;border-top-color:#ffffff16}.connect::before{content:'';position:absolute;z-index:-2;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#0a0a0a}.connect .section-kicker,.connect>p{color:#a0a0a0}.connect h2>span:first-child{color:#f3f3f3}.connect .connect-glow{z-index:-1}
+
+/* Header em barra simples (estilo Plug & Play): barra reta integral, sem card. */
+.header{position:sticky;top:0;left:auto;transform:none;width:100%;margin:0;height:68px;border:0;border-radius:0;background:#fff!important;backdrop-filter:none;box-shadow:none!important;color:#151515;z-index:60}
+@media(min-width:801px){.hero.section-shell{height:calc(100svh - 68px)}}
+.header .nav-wrap{padding:0 28px}
+.header nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;gap:30px}
+.header .language-switch{margin-left:auto}
+.header-cta{flex:none;display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff;border-radius:999px;padding:10px 18px;font:600 12px/1 Sora,sans-serif;transition:background 180ms ease}
+.header-cta:hover{background:#2b2b2b}
+.brand-logo{height:20px!important;width:auto;display:block}
+@media(max-width:800px){.header{height:58px}.header nav{position:static;transform:none;margin-left:auto;gap:12px}.header nav a{font-size:11px}.header-cta{display:none}.brand-logo{height:15px!important}.header .nav-wrap{padding:0 14px 0 16px}}
+@media(max-width:480px){.header nav{gap:8px}}
+/* Header adaptativo: troca de pele conforme a secao sob ele (faixas escuras: #sobre, #portfolio, #contato, rodape). */
+.header{transition:background-color 260ms ease,color 260ms ease,border-color 260ms ease}
+.header .brand-logo{transition:filter 260ms ease}
+.header.header-dark{background:#0a0a0a!important;color:#f5f5f5;border-bottom-color:#ffffff14!important}
+.header.header-dark .brand-logo{filter:invert(1)}
+.header.header-dark nav a{color:#a3a3a3!important}
+.header.header-dark nav a.active{color:#f5f5f5!important}
+.header.header-dark nav a.active::after{background:#f5f5f5}
+.header.header-dark .language-switch{filter:none;background:#1c1c1c;border-color:#ffffff2b}
+.header.header-dark .language-switch::before{background:#eee}
+.header.header-dark .language-switch button{color:#999}
+.header.header-dark .language-switch button[aria-pressed=true]{color:#111}
+.header.header-dark .header-cta{background:#f5f5f5;color:#111}
+.header.header-dark .header-cta:hover{background:#dcdcdc}
+@media(max-width:480px){.header .language-switch{padding:2px}.header .language-switch button{min-width:27px;padding:5px 6px;font-size:9px}}
+
+/* Header escuro: sem o brilho animado nem o filete claro do monochrome.css (eram visiveis sobre o fundo escuro). */
+.header.header-dark::before{content:none}
+.header.header-dark{box-shadow:none}

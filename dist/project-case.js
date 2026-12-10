@@ -15,6 +15,10 @@ function setHeaderLanguage(language){
 document.querySelectorAll('.language-switch button').forEach(button=>button.addEventListener('click',()=>setHeaderLanguage(button.dataset.lang)));
 setHeaderLanguage(headerLanguage);
 document.title=project.title+' — Bernardo Henrique';
+if(window.caseStudies&&window.caseStudies[project.id]){
+  window.renderCaseStudy(project);
+  return;
+}
 text('case-category',project.category);
 text('case-title',project.title);
 text('case-summary',project.summary);
@@ -30,17 +34,7 @@ project.technologies.forEach(value=>{const li=document.createElement('li');li.te
 if(project.liveUrl){const live=document.getElementById('case-live');live.href=project.liveUrl;live.hidden=false;}
 if(project.repoUrl){const repo=document.getElementById('case-repo');repo.href=project.repoUrl;repo.hidden=false;}
 const next=projects[(projects.indexOf(project)+1)%projects.length];const nextLink=document.getElementById('case-next');nextLink.href='project.html?id='+encodeURIComponent(next.id);nextLink.firstElementChild.textContent=next.title;
-const gallery=project.id==='medscan'?[
-  ['assets/medscan-gallery-cover.webp','Boas-vindas ao MedScan'],
-  ['assets/medscan-gallery-1.webp','Início — rotina e cuidados'],
-  ['assets/medscan-gallery-2.webp','Visão geral e sinais vitais'],
-  ['assets/medscan-gallery-3.webp','Conversa com IA'],
-  ['assets/medscan-gallery-4.webp','Formulário de orientação'],
-  ['assets/medscan-gallery-5.webp','Prontuário digital'],
-  ['assets/medscan-gallery-6.webp','Monitoramento de saúde'],
-  ['assets/medscan-gallery-7.webp','Dispositivos conectados'],
-  ['assets/medscan-gallery-8.webp','Preferências']
-]:[];
+const gallery=[];
 let slide=0;
 const frame=document.querySelector('.case-blank');
 const dotsContainer=document.querySelector('.gallery-dots');

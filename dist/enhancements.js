@@ -1,4 +1,5 @@
 const translations = {
+ 'Meu trabalho une design, conteúdo e desenvolvimento.':'My work brings together design, content and development.','Organizo as informações para que cada negócio se apresente com clareza, valorize seus serviços e facilite o contato com novos clientes.':'I organize information so each business presents itself clearly, highlights its services and makes it easy for new clients to get in touch.','Sua marca, seus serviços e um caminho simples para o cliente chegar até você, em páginas claras e com identidade própria.':'Your brand, your services and a simple path for clients to reach you, in clear pages with their own identity.','Uma página única para apresentar uma oferta com força: mensagem direta e caminhos curtos até o contato, o orçamento ou a compra.':'A single page that presents an offer with impact: a direct message and short paths to contact, a quote or a purchase.','Cada tela pensada para quem visita: o conteúdo se reorganiza entre computador, tablet e celular sem perder clareza.':'Every screen designed for the visitor: content adapts across desktop, tablet and phone without losing clarity.','Design responsivo':'Responsive design','Tecnologias':'Technologies','Áreas de conhecimento':'Areas of expertise','As linguagens, ferramentas e serviços que uso para tirar um projeto do papel.':'The languages, tools and services I use to bring a project to life.','Ferramentas':'Tools','Atualmente estudando':'Currently learning','Ferramentas para desenvolvimento e controle de versão.':'Tools for development and version control.','Conhecimentos que estou aprofundando.':'Skills I am currently deepening.','Bancos de dados & BaaS':'Databases & BaaS','Armazenamento e serviços de dados.':'Data storage and services.','Sobre mim':'About me','Crio experiências digitais que dão forma a boas ideias.':'I create digital experiences that give shape to good ideas.','Desenvolvimento de sites e landing pages':'Website and landing page development',
  'Crio sites que dão forma à sua marca e facilitam o contato com novos clientes.':'I create websites that express your brand and help new clients reach you.',
  'Combino design e desenvolvimento para criar sites e landing pages com identidade, conteúdo bem organizado e navegação simples. Cada página é pensada para apresentar seus serviços e facilitar o próximo passo de quem visita.':'I combine design and development to create websites and landing pages with a distinct identity, organized content, and simple navigation. Each page presents your services and makes the next step easy for visitors.',
  'Estudo TI na FUNEC Riacho e aplico meus conhecimentos em projetos para a web. Entre interfaces, código e testes, busco criar experiências que funcionem bem no celular e no computador, com atenção aos detalhes.':'I study IT at FUNEC Riacho and apply what I learn to web projects. Through interfaces, code, and testing, I build experiences that work well on mobile and desktop, with attention to detail.',
@@ -41,6 +42,9 @@ Object.assign(translations,{
  'O DollarTrack reúne taxas de referência diárias, conversão de moedas e ferramentas de análise histórica em uma interface responsiva. Os dados são fornecidos pela Frankfurter API.':'DollarTrack combines daily reference rates, currency conversion, and historical analysis tools in a responsive interface. Data is provided by the Frankfurter API.','As taxas são referências diárias e não necessariamente correspondem a valores negociáveis. O simulador não inclui impostos ou custos.':'Rates are daily references and may not match tradable rates. The simulator excludes taxes and fees.','Panorama de moedas e favoritos salvos no navegador.':'Currency overview and favorites saved in the browser.','Conversor com seleção e inversão de moedas.':'Converter with currency selection and reversal.','Gráficos históricos com comparação de moedas.':'Historical charts with currency comparisons.','Simulação de valorização cambial.':'Exchange rate appreciation simulator.','Exportação de dados em CSV e JSON.':'Export data in CSV and JSON.','Temas claro e escuro e layout responsivo.':'Light and dark themes with responsive layout.',
  'Barbearia 01':'Barbershop 01','Barbearia 02':'Barbershop 02','Barbearia 03':'Barbershop 03','Ver demonstração':'View demo',
  'DISPONÍVEL PARA NOVOS PROJETOS':'AVAILABLE FOR NEW PROJECTS','Vamos dar forma':'Let’s bring','à sua próxima ideia':'your next idea to life','Vamos conversar':'Let’s talk','Sites e landing pages que apresentam negócios com clareza e transformam boas ideias em presença digital.':'Websites and landing pages that present businesses clearly and turn great ideas into a digital presence.','◉ Minas Gerais, Brasil':'◉ Minas Gerais, Brazil','NAVEGAÇÃO':'NAVIGATION','Modelos de landing page':'Landing page templates','CONTATO':'CONTACT','Voltar ao topo':'Back to top','Feito com cuidado.':'Made with care.'
+});
+Object.assign(translations,{
+ 'Pronto para colocar':'Ready to launch','sua ideia no ar?':'your idea?','Sem pressão e sem enrolação: uma conversa rápida sobre o que o seu negócio precisa para crescer online.':'No pressure and no runaround: a quick chat about what your business needs to grow online.','Chamar no WhatsApp':'Chat on WhatsApp','Resposta rápida, sem compromisso':'Quick replies, no strings attached'
 });
 const originalText = new WeakMap();
 function translatePage(language){
@@ -106,3 +110,26 @@ function typeStep(){
 restartTyping();
 document.querySelector('.motion-toggle')?.addEventListener('click',()=>{if(typing)restartTyping()});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',restartTyping);
+
+const siteHeader=document.querySelector('.header');
+/* Header camaleao: assume a cor de fundo exata da faixa sob ele (medida por secao). */
+const headerZones=[['#inicio','#060607',true],['#sobre','#060607',true],['#tecnologias','#060607',true],['#portfolio','#060607',true],['#modelos','#060607',true],['#contato','#060607',true],['.site-footer','#060607',true]].map(function(z){var el=document.querySelector(z[0]);return el?[el,z[1],z[2]]:null}).filter(Boolean);
+if(siteHeader&&headerZones.length){
+  let zoneTick=false;
+  const updateHeaderZone=function(){
+    zoneTick=false;
+    const edge=siteHeader.offsetHeight;
+    let color=null,dark=false;
+    for(const z of headerZones){
+      const r=z[0].getBoundingClientRect();
+      if(r.top<=edge&&r.bottom>edge){color=z[1];dark=z[2];break}
+    }
+    if(color){
+      siteHeader.classList.toggle('header-dark',dark);
+      siteHeader.style.setProperty('background-color',color,'important');
+    }
+  };
+  addEventListener('scroll',function(){if(!zoneTick){zoneTick=true;requestAnimationFrame(updateHeaderZone)}},{passive:true});
+  addEventListener('resize',updateHeaderZone);
+  updateHeaderZone();
+}
