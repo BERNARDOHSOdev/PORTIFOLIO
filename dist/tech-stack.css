@@ -1,0 +1,23 @@
+/* Áreas de conhecimento: lista minimalista. Ícones em tom neutro que ganham a cor da marca no hover. */
+.stack-list{max-width:1240px;margin:0 auto;display:flex;flex-direction:column}
+.stack-row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 64px;align-items:center;padding:40px 0}
+.stack-row+.stack-row{border-top:1px solid rgba(255,255,255,.06)}
+.stack-intro h3{margin:0 0 10px;font:400 19px/1.25 var(--rd-display);letter-spacing:.1em;text-transform:uppercase;color:var(--rd-text)}
+.stack-intro p{margin:0;max-width:320px;font-size:14.5px;line-height:1.6;color:var(--rd-muted)}
+.stack-icons{display:flex;flex-wrap:wrap;gap:8px 4px;margin:0;padding:0;list-style:none}
+.stack-item{display:flex;flex-direction:column;align-items:center;gap:14px;width:112px;padding:14px 6px 12px;border-radius:16px;outline:none;cursor:default;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.stack-mark{display:grid;place-items:center;width:44px;height:44px}
+.stack-mark img{display:block;width:40px;height:40px;object-fit:contain;filter:grayscale(1) brightness(1.7) contrast(.75);opacity:.5;transition:filter .4s ease,opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.stack-item.is-mono .stack-mark img{filter:brightness(0) invert(1)}
+.stack-mark.is-symbol{font:600 22px/1 var(--rd-sans);color:var(--rd-dim);transition:color .4s ease}
+.stack-label{font:500 13px/1.2 var(--rd-sans);text-align:center;color:var(--rd-dim);transition:color .4s ease}
+.stack-item:hover .stack-mark img,.stack-item:focus-visible .stack-mark img{filter:none;opacity:1;transform:translateY(-3px) scale(1.06)}
+.stack-item.is-mono:hover .stack-mark img,.stack-item.is-mono:focus-visible .stack-mark img{filter:brightness(0) invert(1)}
+.stack-item:hover .stack-mark.is-symbol,.stack-item:focus-visible .stack-mark.is-symbol{color:var(--rd-text)}
+.stack-item:hover .stack-label,.stack-item:focus-visible .stack-label{color:var(--rd-text)}
+.stack-item:focus-visible{box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.stack-row.is-learning .stack-intro h3::after{content:'';display:inline-block;width:6px;height:6px;margin-left:10px;border-radius:50%;background:#a1a1aa;vertical-align:middle;animation:stack-pulse 2.4s ease-in-out infinite}
+@keyframes stack-pulse{50%{opacity:.25}}
+@media (max-width:900px){.stack-row{grid-template-columns:1fr;gap:22px;padding:32px 0}.stack-item{width:96px}}
+@media (max-width:520px){.stack-icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stack-item{width:auto}}
+@media (prefers-reduced-motion:reduce){.stack-item,.stack-mark img{transition:none}.stack-row.is-learning .stack-intro h3::after{animation:none}}
