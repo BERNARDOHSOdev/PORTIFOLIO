@@ -15,7 +15,7 @@
  const grid=section?.querySelector('.project-grid');
  const panel=section?.querySelector('#panel-projects');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- if(!grid||!panel)return;
+ if(grid&&panel){
  section.classList.add('work-editorial');
  grid.querySelectorAll('.project-card').forEach((card,index)=>{
   card.style.setProperty('--i',String(index));
@@ -50,7 +50,7 @@
  function scheduleStack(){if(!frame)frame=requestAnimationFrame(paintStack)}
  addEventListener('scroll',scheduleStack,{passive:true});addEventListener('resize',scheduleStack);reduce.addEventListener('change',scheduleStack);
  new MutationObserver(scheduleStack).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- paintStack();
+ paintStack();}
  const landings=document.querySelector('#modelos');
  const rail=landings?.querySelector('.model-grid');
  if(rail){

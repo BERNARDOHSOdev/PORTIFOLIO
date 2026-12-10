@@ -104,7 +104,7 @@ body{background:#070808}
 
 /* Cover composition: the portrait crosses the oversized wordmark. */
 @media(min-width:801px){
-  .hero h1{top:24px;left:2%;right:2%;justify-content:center;gap:.18em;font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-size:clamp(70px,8.8vw,175px);font-weight:400;line-height:1;letter-spacing:-.065em;z-index:2;animation:none;transform:none}
+  .hero h1{top:24px;left:2%;right:2%;justify-content:center;gap:.18em;font-family:'Jost','Futura',Arial,sans-serif;font-size:clamp(70px,8.8vw,175px);font-weight:400;line-height:1;letter-spacing:-.065em;z-index:2;animation:none;transform:none}
   .hero h1 .hero-outline{color:#f3f3f1;-webkit-text-fill-color:#f3f3f1;-webkit-text-stroke:.55px #f3f3f1;paint-order:stroke fill;font-weight:400}
   .hero h1>span:last-child{font-weight:700;-webkit-text-stroke:.55px #f3f3f1;paint-order:stroke fill}
   .hero .portrait-scene{top:calc(48px + 2.5vw);bottom:auto;height:calc(100% + 92px - 2.5vw);aspect-ratio:auto;width:min(54%,790px);z-index:3}
@@ -123,5 +123,5 @@ body{background:#070808}
 #sobre .about-detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,5vw,90px)}
 #sobre .about-detail p{margin:0;color:#aeb4b1;font-size:clamp(16px,1.22vw,20px);line-height:1.72}
 @media(max-width:900px){#sobre .about-grid{grid-template-columns:1fr;gap:40px;padding-bottom:110px}#sobre .about-signature span{max-width:none}#sobre .about-content .lead{max-width:24ch}}
-@media(max-width:800px){.hero .portrait-scene{top:40px}.hero h1{font-family:'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:-.075em;font-weight:400}.hero h1 .hero-outline{color:#f3f3f1;-webkit-text-fill-color:#f3f3f1;-webkit-text-stroke:0;font-weight:400}.hero h1>span:last-child{font-weight:700}}
+@media(max-width:800px){.hero .portrait-scene{top:40px}.hero h1{font-family:'Jost','Futura',Arial,sans-serif;letter-spacing:-.075em;font-weight:400}.hero h1 .hero-outline{color:#f3f3f1;-webkit-text-fill-color:#f3f3f1;-webkit-text-stroke:0;font-weight:400}.hero h1>span:last-child{font-weight:700}}
 @media(max-width:600px){#sobre.about.section-shell{padding-top:72px}#sobre .section-top{margin-bottom:36px}#sobre .about-grid{gap:32px;padding-bottom:85px}#sobre .about-content .lead{font-size:clamp(30px,8vw,44px);margin-bottom:42px}#sobre .about-detail{grid-template-columns:1fr;gap:26px}#sobre .about-detail p{font-size:16px;line-height:1.7}.hero h1{font-size:7.5vw;letter-spacing:-.075em}.hero .portrait-scene{margin-top:12px}}

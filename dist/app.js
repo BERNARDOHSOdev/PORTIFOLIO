@@ -28,6 +28,8 @@ function finishIntro(immediate=false){
 }
 function playIntro(){
  clearTimeout(introTimer);clearTimeout(exitTimer);previousFocus=document.activeElement;
+ root.classList.remove('intro-lock');
+ document.querySelectorAll('header,main,footer').forEach(el=>el.hidden=false);
  welcome.hidden=false;welcome.classList.remove('leaving');introActive=true;root.classList.add('intro-running');
  pageContent.forEach(el=>el.inert=true);
  // Restart only this occasional, explicitly replayable sequence.
@@ -39,7 +41,12 @@ skipIntro.addEventListener('click',()=>finishIntro(true));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&introActive)finishIntro(true);});
 document.querySelector('.replay-intro')?.addEventListener('click',playIntro);
 reduced.addEventListener('change',()=>{if(reduced.matches)finishIntro(true);});
-if(!reduced.matches&&!hasSeenIntro()&&(!location.hash||location.hash==='#inicio'))playIntro();
+if(!reduced.matches&&(!location.hash||location.hash==='#inicio')){
+  playIntro();
+} else {
+  root.classList.remove('intro-lock');
+  document.querySelectorAll('header,main,footer').forEach(el=>el.hidden=false);
+}
 const toggle = document.querySelector('.motion-toggle');
 function syncMotion(){root.classList.toggle('paused',paused);toggle.setAttribute('aria-pressed',String(paused));toggle.querySelector('.motion-label').textContent=paused?'Retomar animações':'Pausar animações';toggle.firstElementChild.textContent=paused?'▷':'Ⅱ';}
 toggle.addEventListener('click',()=>{paused=!paused;syncMotion();});
@@ -50,38 +57,37 @@ const tabs=[...document.querySelectorAll('[role="tab"]')];
 const projects=window.portfolioData?.projects||[];
 if(projects.length){
  const panel=document.querySelector('#panel-projects');panel.replaceChildren();
- const grid=document.createElement('div');grid.className='project-grid';panel.append(grid);
- projects.slice(0,3).forEach(project=>{
- const card=document.createElement('article');card.className='project-card';
- const link=document.createElement('a');link.href='project.html?id='+encodeURIComponent(project.id)+'&v=20261102-2';link.className='project-card-link';
- const visual=document.createElement('div');visual.className='project-card-visual';
- visual.classList.add(project.campaignImage?'project-campaign-stage':'project-phone-stage');visual.dataset.project=project.id;
- if(project.campaignImage){
- const img=document.createElement('img');img.src=project.campaignImage;img.alt=project.id==='vetflow'?'Mockup conceitual do VetFlow, em desenvolvimento':'Apresentação do '+project.title+' em notebook';img.width=1536;img.height=1024;img.loading='lazy';img.decoding='async';visual.append(img);
- }else if(project.cardImage||project.image){
- const phone=document.createElement('div');phone.className='project-phone';
- const screen=document.createElement('div');screen.className='project-phone-screen';
- const img=document.createElement('img');img.src=project.cardImage||project.image;img.alt='Tela do '+project.title+' no celular';img.width=390;img.height=844;img.loading='lazy';
- screen.append(img);phone.append(screen);visual.append(phone);
- }
- if(project.id==='vetflow'&&!project.campaignImage){
-  const emblem=document.createElement('div');emblem.className='vetflow-emblem';emblem.setAttribute('aria-hidden','true');emblem.innerHTML='<span class="vetflow-cross">+</span><strong>VetFlow</strong><small>GESTÃO VETERINÁRIA</small>';
-  visual.append(emblem);
- }
- const label=document.createElement('span');label.className='project-cover-label';label.textContent=project.title;visual.append(label);link.append(visual);
- const content=document.createElement('div');content.className='project-card-content';
- const category=document.createElement('p');category.className='project-category';category.textContent=project.category;content.append(category);
- const title=document.createElement('h3');title.textContent=project.title;content.append(title);
- const summary=document.createElement('p');summary.textContent=project.summary;content.append(summary);
- const foot=document.createElement('div');foot.className='project-card-footer';const tags=document.createElement('span');tags.textContent=project.id==='medscan'?'React Native · Node.js · MongoDB':project.technologies.slice(0,3).join(' · ');foot.append(tags);const detail=document.createElement('span');detail.textContent='Ver projeto ↗';foot.append(detail);content.append(foot);link.append(content);card.append(link);grid.append(card);
+ // Recent work: stacked cards, each with the project's home screen.
+ const stack=document.createElement('div');stack.className='work-stack';panel.append(stack);
+ projects.forEach((project,index)=>{
+  const card=document.createElement('a');card.className='work-stack-card';card.style.setProperty('--i',String(index));
+  card.href='project.html?id='+encodeURIComponent(project.id);
+  card.setAttribute('aria-label',project.title+': ver estudo de caso');
+  const inner=document.createElement('div');inner.className='work-stack-inner';
+  const media=document.createElement('div');media.className='work-stack-media';
+  const img=document.createElement('img');img.src=project.homeImage||project.campaignImage;img.alt='Tela inicial do '+project.title;img.width=2048;img.height=1280;img.decoding='async';if(index)img.loading='lazy';
+  media.append(img);
+  const badge=document.createElement('span');badge.className='work-stack-badge'+(project.liveUrl?' is-live':'');badge.textContent=project.liveUrl?'No ar':'Estudo de caso';
+  const cap=document.createElement('div');cap.className='work-stack-cap';
+  const meta=document.createElement('p');meta.className='work-stack-meta';meta.textContent=project.category;
+  const title=document.createElement('h3');title.textContent=project.title;
+  const summary=document.createElement('p');summary.className='work-stack-summary';summary.textContent=project.summary;
+  const pills=document.createElement('div');pills.className='work-stack-pills';
+  project.technologies.slice(0,3).forEach(tech=>{const pill=document.createElement('span');pill.textContent=tech;pills.append(pill);});
+  const more=document.createElement('span');more.className='work-stack-more';more.innerHTML='Ver projeto <span aria-hidden="true">↗</span>';
+  cap.append(meta,title,summary,pills,more);
+  const dim=document.createElement('span');dim.className='work-stack-dim';dim.setAttribute('aria-hidden','true');
+  const arrow=document.createElement('span');arrow.className='work-stack-arrow';arrow.setAttribute('aria-hidden','true');arrow.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  inner.append(media,badge,arrow,cap,dim);
+  // Selo de premiação no canto superior esquerdo (só para projetos com prêmio em site-data.js).
+  if(project.award){
+   const seal=document.createElement('span');seal.className='work-stack-seal';seal.setAttribute('role','img');seal.setAttribute('aria-label',project.award.label);
+   seal.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="seal-arc-'+index+'" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text class="seal-ring" textLength="279" lengthAdjust="spacing"><textPath href="#seal-arc-'+index+'" startOffset="0">'+project.award.ring+'</textPath></text></svg><span class="seal-core"><svg class="seal-medal" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l-2.2 6.2M8 2l2.2 6.2" /><circle cx="12" cy="15" r="6"/><path d="m12 12.3.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z" class="seal-star"/></svg><strong>'+project.award.place+'</strong><small>'+project.award.short+'</small></span>';
+   inner.append(seal);
+  }
+  card.append(inner);stack.append(card);
  });
- // Keep any remaining positions available for future projects.
- for(let slot=grid.children.length;slot<3;slot++){
- const card=document.createElement('div');card.className='project-card project-card-reserved';card.setAttribute('aria-hidden','true');
- const visual=document.createElement('div');visual.className='project-card-visual';
- const content=document.createElement('div');content.className='project-card-content';
- card.append(visual,content);grid.append(card);
- }
+
 }
 function selectTab(tab){
 tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});

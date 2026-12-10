@@ -1,0 +1,73 @@
+/* Hero em 90% no computador, igual ao zoom de 90% do navegador (só o hero; o resto do site fica em 100%).
+   Para desfazer, remova o <link> deste arquivo no index.html. */
+@media (min-width:801px){.hero{zoom:.9}}
+/* Compensa o zoom nas medidas baseadas na tela (vw/vh) dentro do hero. */
+@media (min-width:801px){
+.hero{height:calc(111.1111svh - 100px)}
+.hero h1{font-size:clamp(66px,8.2222vw,105px)}
+@media (max-width:1100px){.hero h1{font-size:78px}}
+@media (max-width:800px){.hero{height:auto}}
+@media (max-width:800px){.hero h1{font-size:84px}}
+@media (max-width:480px){.hero h1{font-size:71px}}
+.hero{height:auto}
+.hero h1{font-size:clamp(62px,7.1111vw,91px)}
+@media (max-width:800px){.hero h1{font-size:80px}}
+@media (max-width:480px){.hero h1{font-size:64px}}
+@media (max-width:650px){.typing-role{font-size:clamp(10px,3.3333vw,14px)}}
+.hero.section-shell{height:calc(111.1111svh - 100px)}
+.hero h1{font-size:clamp(44px,9.6667vw,160px)}
+.hero .role{font-size:18px}
+.hero .hero-description{font-size:12px}
+.hero .portrait-scene{height:58%}
+@media (max-width:800px){.hero.section-shell{height:720px}}
+@media (max-width:800px){.hero h1{font-size:clamp(39px,10vw,70px)}}
+@media (max-width:800px){.hero .portrait-scene{height:48%}}
+@media (max-width:800px){.hero .role{font-size:15px}}
+@media (max-width:480px){.hero.section-shell{height:650px}}
+@media (max-width:480px){.hero h1{font-size:10vw}}
+@media (max-width:480px){.hero .portrait-scene{height:49%}}
+.hero.section-shell{height:calc(111.1111svh - 74px)}
+.hero h1{font-size:clamp(48px,9.1111vw,150px)}
+.hero .portrait-scene{height:75%}
+@media (max-width:800px){.hero.section-shell{height:calc(111.1111svh - 64px)}}
+@media (max-width:800px){.hero h1{font-size:9.7778vw}}
+@media (max-width:800px){.hero .portrait-scene{height:59%}}
+@media (max-width:480px){.hero h1{font-size:9.6667vw}}
+@media (max-width:480px){.hero .portrait-scene{height:57%}}
+.hero h1{font-size:clamp(42px,8.2222vw,132px)}
+.hero .portrait-scene{height:88%}
+.hero .role{font-size:clamp(15px,1.3889vw,21px)}
+.hero .hero-description{font-size:clamp(11px,0.8889vw,14px)}
+@media (max-width:800px){.hero h1{font-size:8.1111vw}}
+@media (max-width:800px){.hero .portrait-scene{height:65%}}
+@media (max-width:480px){.hero h1{font-size:8vw}}
+@media (max-width:480px){.hero .portrait-scene{height:63%}}
+@media (max-width:480px){.hero .role{font-size:13px}}
+.hero .hero-introduction .role{font-size:clamp(20px,1.8333vw,22px)}
+.hero .hero-introduction .hero-description{font-size:clamp(13px,1.0556vw,15px)}
+@media (max-width:800px){.hero .portrait-scene{height:53%}}
+@media (max-width:800px){.hero .hero-introduction .role{font-size:20px}}
+@media (max-width:800px){.hero .hero-introduction .hero-description{font-size:14px}}
+@media (max-width:480px){.hero .portrait-scene{height:50%}}
+@media (max-width:480px){.hero .hero-introduction .role{font-size:18px}}
+@media (max-width:480px){.hero .hero-introduction .hero-description{font-size:14px}}
+.hero h1{font-size:clamp(38px,7.2222vw,116px)}
+@media (max-width:800px){.hero h1{font-size:7.1111vw}}
+.hero h1{font-size:clamp(44px,8.5556vw,142px)}
+@media (max-width:800px){.hero h1{font-size:8.3333vw}}
+.hero.section-shell{height:111.1111svh}
+@media (max-width:800px){.hero.section-shell{height:calc(111.1111svh - 72px)}}
+@media (max-width:800px){.hero.section-shell{height:auto}}
+@media (max-width:800px){.hero h1{font-size:8.3333vw}}
+@media (max-width:800px){.hero .portrait-scene{height:clamp(320px,105.5556vw,470px)}}
+@media (max-width:800px){.hero .hero-introduction .role{font-size:21px}}
+@media (max-width:800px){.hero .hero-introduction .hero-description{font-size:14px}}
+@media (min-width:801px){.hero.section-shell{height:calc(111.1111svh - 68px)}}
+@media (min-width:801px){.hero h1{font-size:clamp(40px,5.6vw,104px)}}
+@media (min-width:801px){.hero .portrait-scene{top:calc(48px + 2.7778vw)}}
+@media (min-width:801px){.hero .portrait-scene{height:calc(100% + 92px - 2.7778vw)}}
+@media (max-width:800px){.hero .portrait-scene{top:40px}}
+@media (max-width:600px){.hero h1{font-size:8.3333vw}}
+}
+/* O hero continua ocupando a tela inteira abaixo do cabeçalho (68px em tamanho normal). */
+@media (min-width:801px){.hero.section-shell{height:calc(111.1111svh - 75.5556px)}}
